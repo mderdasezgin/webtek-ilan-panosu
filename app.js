@@ -7,6 +7,12 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let listem = JSON.parse(localStorage.getItem("basvuracaklarim") || "[]");
+
+function sayac() {
+  $("#liste-sayisi").textContent = "Başvuracaklarım: " + listem.length;
+}
+sayac();
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -34,6 +40,10 @@ function kart(ilan) {
   aciklama.textContent = ilan.aciklama;
 
   li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.className = "basvur";
+  dugmeYaz(dugme, ilan.id);
+  li.append(dugme);
   return li;
 }
 
@@ -43,6 +53,23 @@ function ciz(liste) {
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
+
+function dugmeYaz(dugme, id) {
+  const kayitli = listem.includes(id);
+  dugme.textContent = kayitli ? "Listemden çıkar" : "Listeme ekle";
+  dugme.setAttribute("aria-pressed", kayitli);
+}
+
+$("#ilanlar").addEventListener("click", function (olay) {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+  const id = Number(dugme.closest("li").dataset.id);
+  if (listem.includes(id)) listem = listem.filter(no => no !== id);
+  else listem.push(id);
+  localStorage.setItem("basvuracaklarim", JSON.stringify(listem));
+  dugmeYaz(dugme, id);
+  sayac();
+});
 
 function suz() {
   const alan = $("#alan").value;

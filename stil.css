@@ -37,3 +37,7 @@ footer { border-top: 1px solid var(--cizgi); }
 #alan { flex: 1 1 150px; }
 #durum { color: #605b56; }
 #durum[data-durum="hata"] { color: #981717; }
+
+.basvur { align-self: start; margin-top: auto; padding: 9px 16px; }
+#liste-sayisi, .basvur[aria-pressed="true"] { color: var(--ana); background: var(--acik); }
+#liste-sayisi { border-radius: 6px; padding: 7px 12px; }
