@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staj ve İş İlanları</title>
+  <script src="form.js" defer></script>
 </head>
 <body>
   <header>
@@ -20,6 +21,31 @@
     </section>
     <section id="form-alani">
       <h2>Başvuru formu</h2>
+      <p>Bu bir deneme formudur. Bilgileriniz gönderilmez.</p>
+      <form id="basvuru">
+        <label for="ad">Ad soyad</label>
+        <input id="ad" autocomplete="name" required>
+        <label for="posta">E-posta</label>
+        <input id="posta" type="email" autocomplete="email" required>
+        <label for="tel">Cep telefonu</label>
+        <input id="tel" type="tel" pattern="05[0-9]{9}" title="05 ile başlayan 11 rakam girin." placeholder="05XXXXXXXXX" required>
+        <label for="cv">GitHub ya da CV bağlantınız</label>
+        <input id="cv" type="url" placeholder="https://" required>
+        <label for="ilgi-alani">İlgilendiğiniz alan</label>
+        <select id="ilgi-alani" required>
+          <option value="">Seçiniz</option>
+          <option value="on-yuz">Ön yüz</option>
+          <option value="arka-uc">Arka uç</option>
+          <option value="veri">Veri</option>
+          <option value="sistem">Sistem</option>
+        </select>
+        <div>
+          <input type="checkbox" id="onay" required>
+          <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+        </div>
+        <button>Başvur</button>
+      </form>
+      <p id="basvuru-ileti" role="status"></p>
     </section>
   </main>
   <footer>Muhammed Derda Sezgin · 2026</footer>
