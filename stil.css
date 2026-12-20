@@ -31,3 +31,9 @@ footer { border-top: 1px solid var(--cizgi); }
 @media (min-width: 720px) {
   #ilanlar { grid-template-columns: repeat(2, 1fr); }
 }
+
+.filtre { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+#arama { flex: 2 1 240px; }
+#alan { flex: 1 1 150px; }
+#durum { color: #605b56; }
+#durum[data-durum="hata"] { color: #981717; }
